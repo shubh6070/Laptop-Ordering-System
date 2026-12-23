@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LapZone | Laptop Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="logo">Lap<span>Zone.</span></div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#products">Laptops</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <div class="nav-actions">
+            <button class="cart-icon" onclick="scrollToCart()">
+                🛒 <span id="cartCount">0</span>
+            </button>
+            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="tag">WELCOME TO LAPZONE</span>
+            <h1>Find Your Perfect<br><span>Laptop Today.</span></h1>
+            <p>
+                Discover powerful laptops from top brands.
+                Shop smarter, work faster and experience
+                technology like never before.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#products" class="primary-btn">Explore Laptops →</a>
+                <a href="#about" class="secondary-btn">Learn More</a>
+            </div>
+
+            <div class="hero-stats">
+                <div><h3>500+</h3><p>Products</p></div>
+                <div><h3>10K+</h3><p>Customers</p></div>
+                <div><h3>24/7</h3><p>Support</p></div>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="image-circle"></div>
+            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=900"
+                 alt="Premium laptop">
+            <div class="floating-card">
+                <span>⭐ 4.9/5</span>
+                <p>Premium Technology</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+        <div class="feature">
+            <span>🚚</span>
+            <div><h3>Free Delivery</h3><p>On selected orders</p></div>
+        </div>
+        <div class="feature">
+            <span>🔒</span>
+            <div><h3>Secure Shopping</h3><p>Safe checkout experience</p></div>
+        </div>
+        <div class="feature">
+            <span>💻</span>
+            <div><h3>Top Brands</h3><p>Quality guaranteed</p></div>
+        </div>
+        <div class="feature">
+            <span>🎧</span>
+            <div><h3>Customer Support</h3><p>Here to help you</p></div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section class="products-section" id="products">
+        <div class="section-heading">
+            <span class="tag">OUR COLLECTION</span>
+            <h2>Explore Our <span>Laptops</span></h2>
+            <p>Choose the perfect laptop for your needs.</p>
+        </div>
+
+        <div class="product-controls">
+            <input type="search" id="searchInput"
+                   placeholder="🔍 Search laptops...">
+
+            <select id="brandFilter">
+                <option value="all">All Brands</option>
+                <option value="Dell">Dell</option>
+                <option value="HP">HP</option>
+                <option value="Lenovo">Lenovo</option>
+                <option value="Apple">Apple</option>
+                <option value="Asus">Asus</option>
+                <option value="Acer">Acer</option>
+            </select>
+
+            <select id="sortFilter">
+                <option value="default">Sort By</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+            </select>
+        </div>
+
+        <div class="products-grid" id="productList"></div>
+        <p class="no-products" id="noProducts">No laptops found.</p>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900"
+                 alt="Technology workspace">
+        </div>
+
+        <div class="about-content">
+            <span class="tag">ABOUT LAPZONE</span>
+            <h2>Technology That Makes Your Life Better.</h2>
+            <p>
+                LapZone is a laptop shopping platform designed to
+                provide a simple and convenient shopping experience.
+                Explore different laptop brands, compare prices and
+                select the right laptop for your requirements.
+            </p>
+
+            <div class="about-points">
+                <p>✓ Latest laptop collections</p>
+                <p>✓ Affordable pricing</p>
+                <p>✓ Easy ordering process</p>
+                <p>✓ Customer-friendly service</p>
+            </div>
+
+            <a href="#products" class="primary-btn">Shop Now →</a>
+        </div>
+    </section>
+
+    <!-- SHOPPING CART -->
+    <section class="cart-section" id="cart">
+        <div class="section-heading">
+            <span class="tag">YOUR SELECTION</span>
+            <h2>Shopping <span>Cart</span></h2>
+        </div>
+
+        <div class="cart-box">
+            <div id="cartItems">
+                <p class="empty-cart">Your cart is empty. Start shopping!</p>
+            </div>
+
+            <div class="cart-summary">
+                <div><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
+                <div><span>Delivery</span><strong id="delivery">₹0</strong></div>
+                <div class="grand-total"><span>Total</span><strong id="totalPrice">₹0</strong></div>
+
+                <button class="checkout-btn" id="checkoutBtn">
+                    Proceed to Checkout →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHECKOUT SECTION -->
+    <section class="checkout-section" id="checkout">
+        <div class="section-heading">
+            <span class="tag">COMPLETE YOUR PURCHASE</span>
+            <h2>Customer <span>Details</span></h2>
+        </div>
+
+        <form id="orderForm" class="checkout-form">
+            <div class="form-grid">
+                <div>
+                    <label>Full Name *</label>
+                    <input type="text" id="customerName"
+                           placeholder="Enter your full name" required>
+                </div>
+
+                <div>
+                    <label>Email Address *</label>
+                    <input type="email" id="email"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <div>
+                    <label>Phone Number *</label>
+                    <input type="tel" id="phone"
+                           placeholder="10-digit mobile number"
+                           pattern="[6-9][0-9]{9}" maxlength="10" required>
+                </div>
+
+                <div>
+                    <label>City *</label>
+                    <input type="text" id="city"
+                           placeholder="Enter your city" required>
+                </div>
+
+                <div class="full-width">
+                    <label>Delivery Address *</label>
+                    <textarea id="address"
+                              placeholder="Enter your complete address"
+                              required></textarea>
+                </div>
+
+                <div class="full-width">
+                    <label>Additional Notes</label>
+                    <textarea id="notes"
+                              placeholder="Any special instructions?"></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Place Order ✓
+            </button>
+        </form>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+        <div class="section-heading">
+            <span class="tag">GET IN TOUCH</span>
+            <h2>Contact <span>Us</span></h2>
+            <p>Have questions? We are happy to help.</p>
+        </div>
+
+        <div class="contact-cards">
+            <div>📧 <h3>Email</h3><p>support@lapzone.com</p></div>
+            <div>📞 <h3>Phone</h3><p>+91 9876543210</p></div>
+            <div>📍 <h3>Location</h3><p>India</p></div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">Lap<span>Zone.</span></div>
+        <p>Your technology shopping destination.</p>
+        <p>© 2026 LapZone. All Rights Reserved.</p>
+    </footer>
+
+    <!-- ORDER SUCCESS MODAL -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="success-icon">✓</div>
+            <h2>Order Placed Successfully!</h2>
+            <p>Thank you for shopping with LapZone.</p>
+            <p id="orderNumber"></p>
+            <button onclick="closeModal()">Continue Shopping</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
